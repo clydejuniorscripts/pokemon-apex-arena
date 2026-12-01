@@ -2,6 +2,8 @@
 
 Made by **Clyde Junior** (@clydejuniorscripts). Play it free: https://clydejuniorscripts.itch.io/pokemon-apex-arena
 
+Follow me on X: [@clydejuniordev](https://x.com/clydejuniordev)
+
 Real-time 6v6 Pokemon trainer battles in the browser. Aim, dodge and knock out. Over 1,250 Pokemon from Gen 1 to 9, Mega Evolution, and the Johto Journey story mode.
 
 ## Watch the trailer
