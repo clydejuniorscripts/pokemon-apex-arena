@@ -4,6 +4,21 @@ Made by **Clyde Junior** (@clydejuniorscripts). Play it free: https://clydejunio
 
 Real-time 6v6 Pokemon trainer battles in the browser. Aim, dodge and knock out. Over 1,250 Pokemon from Gen 1 to 9, Mega Evolution, and the Johto Journey story mode.
 
+## Watch the trailer
+
+[![Pokemon Apex Arena trailer (click to watch on YouTube)](docs/media/trailer.jpg)](https://www.youtube.com/watch?v=jDiTnib-mow)
+
+*Click the picture to watch the trailer on YouTube.*
+
+## Screenshots
+
+<p>
+<img src="docs/media/battle-1.jpg" width="49%" alt="Lapras vs Pidgeot">
+<img src="docs/media/battle-2.jpg" width="49%" alt="Electrode vs Tangrowth, Earthquake">
+<img src="docs/media/battle-3.jpg" width="49%" alt="Espeon knocks out Weezing">
+<img src="docs/media/battle-4.jpg" width="49%" alt="Aerodactyl vs Lapras on the water arena">
+</p>
+
 This is the game client: all the battle code, the AI trainers, the HUD, the menus and the data. Free to learn from and build on for non-commercial fan projects. Please credit Clyde Junior (see LICENSE.txt).
 
 **What's not included:**
