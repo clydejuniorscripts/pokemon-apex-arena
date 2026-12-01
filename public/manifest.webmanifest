@@ -1,0 +1,14 @@
+{
+  "name": "Pokémon Apex Arena",
+  "short_name": "Apex Arena",
+  "description": "Real-time Pokémon arena battles in the browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0e1222",
+  "background_color": "#0e1222",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

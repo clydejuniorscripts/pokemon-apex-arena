@@ -1,0 +1,27 @@
+.pbm .dn-body { display: grid; gap: 12px; max-width: 420px; }
+.pbm .dn-lead { margin: 0; }
+.pbm .dn-tabs { flex-wrap: wrap; }
+.pbm .dn-panel { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.pbm .dn-qr { width: min(240px, 70vw); aspect-ratio: 1; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+.pbm .dn-qr svg { display: block; width: 100%; height: 100%; }
+.pbm .dn-label { margin: 4px 0 0; }
+.pbm .dn-addr {
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: break-all;
+  user-select: all;
+}
+.pbm .dn-note { margin: 0; font-size: 13px; font-weight: 700; color: #b45309; }
+.pbm .dn-fine { margin: 0; }
+.pbm .dn-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pbm .dn-btn .icon { width: 18px; height: 18px; }
+.pbm .set-support-btns { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.pbm .ld-crypto { margin-top: 8px; }
+/* compact pill in the site-wide footer, next to Ko-fi and X */
+.pbm .creator-link.is-crypto { cursor: pointer; border-color: #f7931a; }
+.pbm .creator-link.is-crypto:hover { background: #f7931a; color: #1a1a2e; }
+.pbm .creator-link.is-crypto .icon { width: 16px; height: 16px; }

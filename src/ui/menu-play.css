@@ -1,0 +1,228 @@
+/* ═════════════════════════ Quick Battle: step flow (menu-play.ts) ═════════════════════════
+   Stepper, VS layout (you left / opponent right; stacked on phones), option cards, summary bar.
+   Option cards reuse .tc-btn so the old/new era skins in menu-era.css apply to them. */
+
+/* ── stepper ── */
+.pbm .qb-steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.pbm .qb-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast), transform var(--t) var(--ease);
+}
+.pbm .qb-step:hover { border-color: var(--border-2); transform: translateY(-1px); }
+.pbm .qb-step-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border-2);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 15px;
+}
+.pbm .qb-step.is-done .qb-step-num { border-color: var(--gold-2); color: var(--hl); }
+.pbm .qb-step[aria-current='step'] {
+  border-color: var(--gold-2);
+  box-shadow: 0 0 0 1px var(--gold-2), 0 0 16px var(--gold-glow);
+  color: var(--text);
+}
+.pbm .qb-step[aria-current='step'] .qb-step-num { background: var(--gold); border-color: var(--gold); color: var(--era-on-primary, #1d1705); }
+.pbm .qb-step-text { display: grid; min-width: 0; }
+.pbm .qb-step-label {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pbm .qb-step-val { overflow: hidden; font-size: 12px; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
+
+/* visible focus everywhere in the flow */
+.pbm .view-qb button:focus-visible {
+  outline: 3px solid var(--hl);
+  outline-offset: 2px;
+}
+
+/* ── VS layout ── */
+.pbm .qb-vs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(10px, 1.6vw, 18px);
+}
+.pbm .qb-vs-mid { align-self: start; padding-top: 64px; }
+.pbm .qb-vs .vs-badge { font-size: clamp(36px, 4.4vw, 60px); }
+.pbm .qb-side { min-width: 0; transition: opacity var(--t), box-shadow var(--t); }
+.pbm .qb-side:not(.is-active) { opacity: 0.86; }
+.pbm .qb-side.is-active { box-shadow: 0 0 0 2px var(--gold-2), 0 10px 30px rgba(0, 0, 0, 0.3); }
+.pbm .qb-you .opp-art { --tcolor: #3b82f6; }
+.pbm .qb-head { margin-bottom: 12px; }
+.pbm .qb-head .opp-art .is-broken { display: none; }
+.pbm .qb-edit .field { margin-bottom: 16px; }
+.pbm .qb-edit .field:last-child { margin-bottom: 0; }
+.pbm .qb-field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pbm .qb-opp .trainer-chooser-wrap { max-height: min(46vh, 420px); overflow-y: auto; }
+
+/* ── option cards ── */
+.pbm .qb-opts { display: grid; gap: 8px; }
+.pbm .qb-opts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pbm .qb-opt {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+}
+.pbm .qb-opts-3 .qb-opt { flex-direction: column; gap: 4px; }
+.pbm .qb-opt::before { display: none; }
+.pbm .qb-opt-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; }
+.pbm .qb-opt-icon .icon { width: 24px; height: 24px; }
+.pbm .qb-opt-text { display: grid; gap: 2px; min-width: 0; }
+.pbm .qb-opt-title { font-family: var(--font-ui); font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; }
+.pbm .qb-opt-desc { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.pbm .qb-opt[aria-checked='true'] .qb-opt-desc { color: inherit; opacity: 0.85; }
+
+.pbm .qb-detail { display: grid; gap: 8px; margin-top: 10px; }
+.pbm .qb-note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.pbm .qb-note.is-warn { color: var(--text-2); font-weight: 600; }
+.pbm .qb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pbm .qb-actions .btn .icon { width: 16px; height: 16px; }
+
+/* ── arena / options steps ── */
+.pbm .qb-panel .arena-carousel { margin-top: 0; }
+.pbm .qb-panel > .qb-note { margin-top: 6px; }
+.pbm .qb-home-btn[aria-pressed='true'] { border-color: var(--gold-2); box-shadow: 0 0 0 1px var(--gold-2); }
+.pbm .qb-home-btn:disabled { opacity: 0.45; cursor: default; }
+.pbm .qb-options .controls-mini { margin-top: 4px; }
+
+/* ── Back / Next ── */
+.pbm .qb-stepnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+.pbm .qb-stepnav-count { font-family: var(--font-ui); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-size: 13px; }
+.pbm .qb-next .icon { width: 18px; height: 18px; }
+
+/* ── summary bar (sticky .action-bar) ── */
+.pbm .qb-bar { padding: 10px 10px 10px 12px; }
+.pbm .qb-summary { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 380px; min-width: 0; }
+.pbm .qb-sum {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pbm .qb-sum:hover { border-color: var(--border-2); }
+.pbm .qb-sum-key { font-family: var(--font-ui); font-weight: 700; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.pbm .qb-sum-val { overflow: hidden; font-family: var(--font-ui); font-weight: 800; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; }
+.pbm .qb-fight { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.pbm .qb-fight-hint { max-width: 220px; font-size: 13px; color: var(--muted); }
+.pbm .qb-fight-hint:empty { display: none; }
+
+/* old side: pixel-box skin for the stepper + summary chips */
+:root[data-era='old'] .pbm .qb-step {
+  border: 2px solid #a0a0b8;
+  border-radius: 4px;
+  background: #f8f0d8;
+  color: #3c3c48;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+:root[data-era='old'] .pbm .qb-step-val { color: #5e5e72; }
+:root[data-era='old'] .pbm .qb-step-label { font-family: var(--font-pixel); font-weight: 600; color: #1d2c5e; }
+:root[data-era='old'] .pbm .qb-step-num { border-radius: 4px; border-color: #3a3a4a; color: #1d2c5e; }
+:root[data-era='old'] .pbm .qb-step.is-done .qb-step-num { border-color: #2a75bb; color: #2a75bb; }
+:root[data-era='old'] .pbm .qb-step[aria-current='step'] { border-color: #2a75bb; background: #fff3b0; box-shadow: 0 0 0 2px #ffcb05, 2px 2px 0 rgba(0, 0, 0, 0.35); }
+:root[data-era='old'] .pbm .qb-step[aria-current='step'] .qb-step-num { background: #ffcb05; border-color: #2a75bb; color: #1d2c5e; }
+:root[data-era='old'] .pbm .qb-side.is-active { box-shadow: inset 0 0 0 2px var(--era-panel-inner, transparent), 0 0 0 3px #ffcb05, 4px 4px 0 rgba(0, 0, 0, 0.45); }
+:root[data-era='old'] .pbm .qb-sum { border: 2px solid #a0a0b8; border-radius: 4px; }
+:root[data-era='old'] .pbm .qb-sum-key { font-family: var(--font-pixel); color: #2a75bb; }
+:root[data-era='old'] .pbm .qb-sum-val { color: #1d2c5e; }
+:root[data-era='old'] .pbm .qb-opt-title { color: #1d2c5e; }
+:root[data-era='old'] .pbm .qb-opt-desc { color: #5e5e72; }
+:root[data-era='old'] .pbm .qb-stepnav-count { color: #e4dcc4; }
+:root[data-era='old'] .pbm .view-qb button:focus-visible { outline-color: #ffcb05; }
+:root[data-era='old'] .pbm .qb-home-btn[aria-pressed='true'] { background: #fff3b0; border-color: #2a75bb; box-shadow: 0 0 0 2px #ffcb05; }
+
+/* new side: glassy steps with the orange→violet edge */
+:root[data-era='new'] .pbm .qb-step { border-radius: 14px; border-color: rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.05); }
+:root[data-era='new'] .pbm .qb-step[aria-current='step'] {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgba(36, 24, 70, 0.96), rgba(36, 24, 70, 0.96)) padding-box,
+    linear-gradient(100deg, #f34c1e, #7b3fe4) border-box;
+  box-shadow: 0 0 18px var(--era-glow);
+}
+:root[data-era='new'] .pbm .qb-step[aria-current='step'] .qb-step-num { background: var(--era-grad); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+:root[data-era='new'] .pbm .qb-step.is-done .qb-step-num { border-color: #2ee6d6; color: #2ee6d6; }
+:root[data-era='new'] .pbm .qb-side.is-active { box-shadow: 0 0 0 1px rgba(243, 76, 30, 0.7), 0 0 24px rgba(123, 63, 228, 0.35); }
+:root[data-era='new'] .pbm .qb-sum { border-radius: 12px; border-color: rgba(255, 255, 255, 0.12); }
+:root[data-era='new'] .pbm .qb-sum-key { color: #2ee6d6; }
+
+/* ── tablet / phone ── */
+@media (max-width: 900px) {
+  .pbm .qb-vs { grid-template-columns: minmax(0, 1fr); }
+  .pbm .qb-vs-mid { justify-self: center; margin: -4px 0; padding-top: 0; }
+  .pbm .qb-vs .vs-badge { font-size: 40px; }
+  /* the step you are on comes first; the other side shrinks to its header */
+  .pbm .qb-vs[data-step='opp'] .qb-opp { order: -1; }
+  .pbm .qb-vs[data-step='opp'] .qb-vs-mid { order: 0; }
+  .pbm .qb-vs[data-step='opp'] .qb-you { order: 1; }
+}
+@media (max-width: 640px) {
+  .pbm .qb-steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .pbm .qb-step { flex-direction: column; gap: 3px; padding: 6px 2px; text-align: center; }
+  .pbm .qb-step-text { justify-items: center; }
+  .pbm .qb-step-label { font-size: 12px; letter-spacing: 0.04em; }
+  .pbm .qb-step-val { display: none; }
+  .pbm .qb-opts-3 { grid-template-columns: minmax(0, 1fr); }
+  .pbm .qb-opts-3 .qb-opt { flex-direction: row; align-items: baseline; gap: 10px; }
+  .pbm .qb-opts-3 .qb-opt-title { flex: none; min-width: 64px; }
+  .pbm .qb-stepnav-count { display: none; }
+  .pbm .qb-stepnav .btn { flex: 1; }
+  .pbm .qb-summary { flex-basis: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pbm .qb-sum { padding: 3px 8px; }
+  .pbm .qb-sum-val { font-size: 13.5px; }
+  .pbm .qb-fight { width: 100%; margin-left: 0; }
+  .pbm .qb-fight .fight-btn { flex: 1; }
+  .pbm .qb-fight-hint { max-width: 40%; }
+  .pbm .qb-opp .trainer-chooser-wrap { max-height: 50vh; }
+}
+
+/* team previews follow the chosen format: Pokémon that stay home are dimmed */
+.pbm .qb-vs[data-party='3'] .team-sock:nth-child(n + 4),
+.pbm .qb-vs[data-party='1'] .team-sock:nth-child(n + 2) { opacity: 0.28; filter: grayscale(1); }
+.pbm .qb-lead { margin-bottom: 12px; }
+.pbm .view-qb [hidden] { display: none !important; }
+.pbm .qb-options + .qb-vs { margin-top: 16px; }
+@media (max-width: 640px) {
+  .pbm .action-bar.qb-bar { flex-wrap: wrap; gap: 8px; }
+  .pbm .qb-bar .fight-btn { min-height: 48px; font-size: 20px; }
+}

@@ -1,0 +1,550 @@
+/* Pokémon Apex Arena — shared theme (menus + battle HUD).
+   Fonts are loaded by a Google Fonts <link> in index.html:
+   Luckiest Guy, Barlow Condensed (500-800), Inter (400-700), Pixelify Sans (400-700). */
+
+/* ───────────────────────── era palettes ─────────────────────────
+   <html data-era="old|new"> (set by src/ui/store.ts at module start, before first paint).
+   --era-* are the source of truth; the legacy tokens below (--bg, --panel, --gold…) point at them.
+   No data-era → neutral navy/gold default (first visit, before the era picker). */
+
+@property --era-primary { syntax: "<color>"; inherits: true; initial-value: #f2d675; }
+@property --era-primary-2 { syntax: "<color>"; inherits: true; initial-value: #3b82f6; }
+@property --era-accent { syntax: "<color>"; inherits: true; initial-value: #e5483d; }
+@property --era-accent-2 { syntax: "<color>"; inherits: true; initial-value: #b8322a; }
+@property --era-bg { syntax: "<color>"; inherits: true; initial-value: #0e1222; }
+@property --era-bg-2 { syntax: "<color>"; inherits: true; initial-value: #151b30; }
+@property --era-panel { syntax: "<color>"; inherits: true; initial-value: #171d33; }
+@property --era-panel-border { syntax: "<color>"; inherits: true; initial-value: #2a3150; }
+@property --era-text { syntax: "<color>"; inherits: true; initial-value: #eef1fb; }
+@property --era-muted { syntax: "<color>"; inherits: true; initial-value: #8a93b4; }
+@property --era-gold { syntax: "<color>"; inherits: true; initial-value: #f2d675; }
+@property --era-glow { syntax: "<color>"; inherits: true; initial-value: rgba(242, 214, 117, 0.35); }
+
+:root {
+  /* neutral default */
+  --era-primary: #f2d675;
+  --era-primary-2: #3b82f6;
+  --era-accent: #e5483d;
+  --era-accent-2: #b8322a;
+  --era-bg: #0e1222;
+  --era-bg-2: #151b30;
+  --era-panel: #171d33;
+  --era-panel-border: #2a3150;
+  /** text that sits on --era-panel */
+  --era-text: #eef1fb;
+  --era-muted: #8a93b4;
+  --era-gold: #f2d675;
+  --era-glow: rgba(242, 214, 117, 0.35);
+  /* extras */
+  --era-page-text: #eef1fb;
+  --era-primary-light: #f7e3a0;
+  --era-primary-2-light: #93c5fd;
+  --era-on-primary: #1d1705;
+  --era-header: #0c101f;
+  --era-grad: linear-gradient(180deg, #f2d675 0%, #e7c45a 100%);
+  --era-radius: 10px;
+
+  /* surfaces (legacy names) */
+  --bg: var(--era-bg);
+  --bg-2: var(--era-bg-2);
+  --panel: var(--era-panel);
+  --panel-2: #1e2540;
+  --panel-3: #262e4d;
+  --border: var(--era-panel-border);
+  --border-2: #3a4368;
+
+  /* text */
+  --text: var(--era-page-text);
+  --text-2: #c5cbe0;
+  --muted: var(--era-muted);
+  --faint: #5c6588;
+
+  /* accents */
+  --gold: var(--era-primary);
+  --gold-2: #e7c45a;
+  --gold-3: #b8932f;
+  --gold-hi: var(--era-primary-light);
+  --on-gold: var(--era-on-primary);
+  --gold-glow: var(--era-glow);
+  /* highlight text colour (readable on the surface it sits on) */
+  --hl: var(--gold);
+  --hl-2: var(--gold-2);
+  --red: #e5483d;
+  --red-2: #b8322a;
+  --green: #4cd07d;
+  --green-2: #2f9e5a;
+  --blue: #3b82f6;
+  --blue-2: #2563eb;
+  --tan: #c9a56b;
+  --cyan: #5fe3ff;
+
+  /* fonts (with fallbacks so the UI renders before web fonts arrive) */
+  --font-display: "Luckiest Guy", "Impact", "Arial Black", sans-serif;
+  --font-ui: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-pixel: "Pixelify Sans", "Courier New", monospace;
+
+  /* shape + motion */
+  --radius: var(--era-radius);
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+  --tap: 44px;
+
+  color-scheme: dark;
+  transition:
+    --era-primary 300ms ease, --era-primary-2 300ms ease, --era-accent 300ms ease, --era-accent-2 300ms ease,
+    --era-bg 300ms ease, --era-bg-2 300ms ease, --era-panel 300ms ease, --era-panel-border 300ms ease,
+    --era-text 300ms ease, --era-muted 300ms ease, --era-gold 300ms ease, --era-glow 300ms ease;
+}
+
+/* OLD GENERATION (Gen 1–4): classic logo yellow/blue, Poké Ball red, GBA/DS cream text boxes */
+:root[data-era="old"] {
+  --era-primary: #ffcb05;
+  --era-primary-2: #2a75bb;
+  --era-accent: #ee1515;
+  --era-accent-2: #b3000c;
+  --era-bg: #14213d;
+  --era-bg-2: #1d2c5e;
+  --era-panel: #f8f0d8;
+  --era-panel-border: #3a3a4a;
+  --era-text: #282830;
+  --era-muted: #5e5e72;
+  --era-gold: #ffcb05;
+  --era-glow: rgba(255, 203, 5, 0.45);
+  --era-page-text: #f8f0d8;
+  --era-primary-light: #ffe066;
+  --era-primary-2-light: #5a9be0;
+  --era-on-primary: #1d2c5e;
+  --era-header: #1d2c5e;
+  --era-panel-inner: #a0a0b8;
+  --era-grad: linear-gradient(180deg, #ffd83a 0%, #ffcb05 55%, #f0b800 100%);
+  --era-radius: 4px;
+
+  --panel-2: #fff8e6;
+  --panel-3: #ede2c2;
+  --border-2: #3a3a4a;
+  --text-2: #e4dcc4;
+  --faint: #8d97b8;
+  --gold-2: #f0b800;
+  --gold-3: #2a75bb;
+  --red: #ee1515;
+  --red-2: #b3000c;
+  --blue: #2a75bb;
+  --radius-sm: 3px;
+  --radius-lg: 6px;
+}
+
+/* NEW GENERATION (Gen 5–9): Scarlet & Violet, Tera cyan glow, glass panels */
+:root[data-era="new"] {
+  --era-primary: #f34c1e;
+  --era-primary-2: #7b3fe4;
+  --era-accent: #2ee6d6;
+  --era-accent-2: #ffe600;
+  --era-bg: #0e0b1a;
+  --era-bg-2: #1a1233;
+  --era-panel: rgba(255, 255, 255, 0.06);
+  --era-panel-border: rgba(255, 255, 255, 0.12);
+  --era-text: #f5f3ff;
+  --era-muted: #a9a3c7;
+  --era-gold: #ffe600;
+  --era-glow: rgba(46, 230, 214, 0.45);
+  --era-page-text: #f5f3ff;
+  --era-primary-light: #ff7a45;
+  --era-primary-2-light: #a77bff;
+  --era-on-primary: #ffffff;
+  --era-header: rgba(14, 11, 26, 0.78);
+  --era-grad: linear-gradient(100deg, #f34c1e 0%, #c2397f 50%, #7b3fe4 100%);
+  --era-radius: 16px;
+
+  --panel-2: rgba(255, 255, 255, 0.09);
+  --panel-3: rgba(255, 255, 255, 0.13);
+  --border-2: rgba(255, 255, 255, 0.22);
+  --text-2: #dcd7f5;
+  --faint: #6f6895;
+  --gold-2: #7b3fe4;
+  --gold-3: #a77bff;
+  --hl: #2ee6d6;
+  --hl-2: #ff7a45;
+  --red: #f34c1e;
+  --red-2: #c2391a;
+  --cyan: #2ee6d6;
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--era-bg);
+  background-image:
+    radial-gradient(1200px 700px at 70% -10%, color-mix(in srgb, var(--era-primary-2) 12%, transparent), transparent 60%),
+    radial-gradient(900px 600px at 0% 110%, color-mix(in srgb, var(--era-primary) 6%, transparent), transparent 60%),
+    radial-gradient(ellipse at 50% 30%, var(--era-bg-2) 0%, var(--era-bg) 70%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pixelated,
+img.pixel,
+canvas.pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.pixelated {
+  image-rendering: pixelated;
+}
+
+a {
+  color: var(--gold);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--gold-2);
+  color: #1a1606;
+}
+
+/* ───────── focus ───────── */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ───────── scrollbars ───────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-2) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 10px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+/* ───────── labels / type ───────── */
+.label {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+}
+.pixel-text {
+  font-family: var(--font-pixel);
+}
+.muted {
+  color: var(--muted);
+}
+
+/* ───────── buttons ───────── */
+.btn {
+  --btn-bg: var(--panel-2);
+  --btn-fg: var(--text);
+  --btn-bd: var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 18px;
+  border: 1px solid var(--btn-bd);
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    box-shadow var(--t) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+.btn:hover {
+  border-color: var(--border-2);
+  background: var(--panel-3);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-primary {
+  --btn-bg: linear-gradient(180deg, var(--gold) 0%, var(--gold-2) 100%);
+  --btn-fg: var(--on-gold);
+  --btn-bd: var(--gold-hi);
+  background: var(--btn-bg);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.25) inset,
+    0 6px 18px color-mix(in srgb, var(--gold-2) 22%, transparent);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 100%);
+  border-color: var(--gold-hi);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.2) inset,
+    0 8px 26px color-mix(in srgb, var(--gold) 38%, transparent);
+}
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-bd: transparent;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
+}
+.btn-danger:hover {
+  border-color: var(--red);
+  color: #ffb3ad;
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.btn-icon {
+  width: var(--tap);
+  padding: 0;
+}
+
+/* ───────── cards ───────── */
+.card {
+  background: linear-gradient(180deg, var(--panel-2) 0%, var(--panel) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card.is-selected,
+.card[aria-pressed="true"],
+.card[aria-checked="true"] {
+  border-color: var(--gold-2);
+  box-shadow:
+    0 0 0 1px var(--gold-2),
+    0 0 22px var(--gold-glow);
+}
+
+/* ───────── era skins for shared components (menus + HUD) ───────── */
+:root[data-era] .btn-primary {
+  --btn-bg: var(--era-grad);
+  --btn-fg: var(--era-on-primary);
+  background: var(--btn-bg);
+}
+:root[data-era="old"] .btn-primary {
+  --btn-bd: var(--era-primary-2);
+  border-width: 2px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 3px 3px 0 rgba(0, 0, 0, 0.45);
+}
+:root[data-era="old"] .btn-primary:hover {
+  background: linear-gradient(180deg, #ffe066 0%, #ffcb05 100%);
+  border-color: #1d2c5e;
+}
+:root[data-era="new"] .btn-primary {
+  --btn-bd: rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 22px rgba(243, 76, 30, 0.3), 0 6px 22px rgba(123, 63, 228, 0.3);
+}
+:root[data-era="new"] .btn-primary:hover {
+  background: linear-gradient(100deg, #ff7a45 0%, #d65a9a 50%, #a77bff 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 30px rgba(243, 76, 30, 0.35), 0 8px 30px rgba(123, 63, 228, 0.35), 0 0 24px var(--era-glow);
+}
+
+/* OLD: GBA/DS text box — cream, dark slate border, 2px inner border, dark text */
+:root[data-era="old"] .card {
+  --text: var(--era-text);
+  --text-2: #3c3c48;
+  --muted: var(--era-muted);
+  --faint: #8a8aa0;
+  --panel: #f8f0d8;
+  --panel-2: #fffaf0;
+  --panel-3: #ede2c2;
+  --border: #a0a0b8;
+  --border-2: #3a3a4a;
+  --bg: #fffdf5;
+  --hl: #2a75bb;
+  --hl-2: #1d2c5e;
+  background: var(--era-panel);
+  color: var(--era-text);
+  border: 3px solid var(--era-panel-border);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--era-panel-inner, #a0a0b8), 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+:root[data-era="old"] .card.is-selected,
+:root[data-era="old"] .card[aria-pressed="true"],
+:root[data-era="old"] .card[aria-checked="true"] {
+  border-color: var(--era-primary-2);
+  box-shadow: inset 0 0 0 2px var(--era-primary), 0 0 0 3px var(--era-primary), 0 0 18px var(--era-glow);
+}
+
+/* NEW: glass panel, large radius; selected = scarlet→violet border + Tera cyan glow */
+:root[data-era="new"] .card {
+  background: var(--era-panel);
+  border: 1px solid var(--era-panel-border);
+  border-radius: 16px;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+:root[data-era="new"] .card.is-selected,
+:root[data-era="new"] .card[aria-pressed="true"],
+:root[data-era="new"] .card[aria-checked="true"] {
+  border-color: transparent;
+  background:
+    linear-gradient(rgba(30, 22, 58, 0.94), rgba(30, 22, 58, 0.94)) padding-box,
+    linear-gradient(100deg, #f34c1e, #7b3fe4) border-box;
+  box-shadow: 0 0 0 1px rgba(243, 76, 30, 0.45), 0 0 26px var(--era-glow);
+}
+
+/* ───────── type chips ───────── */
+.type-chip {
+  --type: #68a090;
+  --type-fg: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--type);
+  color: var(--type-fg);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+[data-type="Normal"] { --type: #9fa19f; --type-fg: #1b1b1b; }
+[data-type="Fire"] { --type: #e62829; }
+[data-type="Water"] { --type: #2980ef; }
+[data-type="Electric"] { --type: #fac000; --type-fg: #2a2000; }
+[data-type="Grass"] { --type: #3fa129; }
+[data-type="Ice"] { --type: #3dcef3; --type-fg: #08303a; }
+[data-type="Fighting"] { --type: #ff8000; --type-fg: #2a1400; }
+[data-type="Poison"] { --type: #9141cb; }
+[data-type="Ground"] { --type: #915121; }
+[data-type="Flying"] { --type: #81b9ef; --type-fg: #0f2440; }
+[data-type="Psychic"] { --type: #ef4179; }
+[data-type="Bug"] { --type: #91a119; }
+[data-type="Rock"] { --type: #afa981; --type-fg: #24220f; }
+[data-type="Ghost"] { --type: #704170; }
+[data-type="Dragon"] { --type: #5060e1; }
+[data-type="Dark"] { --type: #624d4e; }
+[data-type="Steel"] { --type: #60a1b8; }
+[data-type="Fairy"] { --type: #ef70ef; --type-fg: #3a0d3a; }
+[data-type="Stellar"] { --type: #40b5a5; }
+[data-type="???"] { --type: #68a090; }
+.type-chip[data-type] {
+  text-shadow: none;
+}
+.type-chip[data-type="Fire"],
+.type-chip[data-type="Water"],
+.type-chip[data-type="Grass"],
+.type-chip[data-type="Poison"],
+.type-chip[data-type="Ground"],
+.type-chip[data-type="Psychic"],
+.type-chip[data-type="Ghost"],
+.type-chip[data-type="Dragon"],
+.type-chip[data-type="Dark"],
+.type-chip[data-type="Steel"],
+.type-chip[data-type="Bug"],
+.type-chip[data-type="Stellar"] {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ───────── forms ───────── */
+.input {
+  min-height: var(--tap);
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.input::placeholder {
+  color: var(--faint);
+}
+.input:focus {
+  border-color: var(--gold-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 15%, transparent);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

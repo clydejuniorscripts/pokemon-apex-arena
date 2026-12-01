@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1222" />
+    <title>Pokémon Apex Arena</title>
+    <meta name="description" content="Real-time Pokémon arena battles in the browser — watch 6v6 trainer showdowns or take control yourself." />
+    <link rel="canonical" href="https://pokemonapexarena.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pokémon Apex Arena" />
+    <meta property="og:title" content="Pokémon Apex Arena" />
+    <meta property="og:description" content="Real-time Pokémon arena battles in the browser — watch 6v6 trainer showdowns or take control yourself." />
+    <meta property="og:url" content="https://pokemonapexarena.com/" />
+    <meta property="og:image" content="https://pokemonapexarena.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pokémon Apex Arena" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pokémon Apex Arena" />
+    <meta name="twitter:description" content="Real-time Pokémon arena battles in the browser — watch 6v6 trainer showdowns or take control yourself." />
+    <meta name="twitter:image" content="https://pokemonapexarena.com/og.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- fetched early but applied after the app script (see end of body), so the font CSS never delays the game's JS -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Luckiest+Guy&family=Pixelify+Sans:wght@400;700&display=swap"
+    />
+      <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://pokemonapexarena.com/#website",
+          "url": "https://pokemonapexarena.com/",
+          "name": "Pokémon Apex Arena",
+          "inLanguage": "en"
+        },
+        {
+          "@type": "VideoGame",
+          "@id": "https://pokemonapexarena.com/#game",
+          "name": "Pokémon Apex Arena",
+          "url": "https://pokemonapexarena.com/",
+          "description": "Free real-time 6v6 Pokémon trainer battles in your browser: aim, dodge and outplay the CPU, your friends or anyone online. Old Gen vs New Gen sides, a Johto Journey story mode and ranked online play.",
+          "genre": ["Action", "Strategy", "Fighting"],
+          "gamePlatform": ["Web browser", "PC", "Mobile"],
+          "applicationCategory": "Game",
+          "operatingSystem": "Any (web browser)",
+          "playMode": ["SinglePlayer", "MultiPlayer"],
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "image": "https://pokemonapexarena.com/og.jpg",
+          "author": { "@type": "Person", "name": "@clydejuniorscripts" },
+          "sameAs": ["https://www.youtube.com/@pokemonapexarena", "https://x.com/clydejuniordev"]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="margin: 0; padding: 32px 16px; text-align: center; font: 16px/1.5 system-ui, sans-serif; color: #e9edf7; background: #0e1222">
+        Pokémon Apex Arena is a real-time browser game and needs JavaScript. Please enable JavaScript and reload the page.
+      </p>
+    </noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Luckiest+Guy&family=Pixelify+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </body>
+</html>

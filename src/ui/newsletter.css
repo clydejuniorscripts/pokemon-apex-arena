@@ -1,0 +1,17 @@
+.pbm .ld-newsletter { padding: 16px 18px; display: grid; gap: 6px; max-width: 560px; }
+.pbm .ld-newsletter h3 { margin: 0; color: #ffcb05; font-size: 1.15rem; }
+.pbm .ld-newsletter .nl-sub { margin: 0 0 4px; color: var(--muted, #b3b9d2); font-size: 14px; }
+.pbm .nl-form { display: grid; gap: 8px; }
+.pbm .nl-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.pbm .nl-input {
+  flex: 1 1 220px; min-width: 0; font: inherit; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(0, 0, 0, 0.25); color: inherit;
+}
+.pbm .nl-input:focus-visible { outline: 2px solid #ffcb05; outline-offset: 1px; }
+.pbm .nl-btn { flex: 0 0 auto; }
+.pbm .nl-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--muted, #b3b9d2); line-height: 1.4; }
+.pbm .nl-consent input { margin-top: 2px; accent-color: #ffcb05; flex: none; }
+.pbm .nl-consent a { color: inherit; text-decoration: underline; }
+.pbm .nl-status { margin: 0; min-height: 1.2em; font-size: 13px; }
+.pbm .nl-status.good { color: #7ee2a8; }
+.pbm .nl-status.bad { color: #ff9a9a; }

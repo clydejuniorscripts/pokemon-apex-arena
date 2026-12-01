@@ -1,0 +1,69 @@
+/* Phone layout fixes for the menu pages (imported last in menu.ts). Battle-screen touch layout lives in game/hud.css. */
+
+@media (max-width: 640px) {
+  /* Home: compact action cards — icon left, text right, no full-screen tiles */
+  .pbm .action-card {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+    padding: 14px 16px;
+    min-height: 0;
+  }
+  .pbm .action-card .action-icon { width: 46px; height: 46px; border-radius: 12px; }
+  .pbm .action-card .action-icon svg { width: 22px; height: 22px; }
+  .pbm .action-card .action-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; text-align: left; }
+  .pbm .action-card .action-title { font-size: 20px; line-height: 1.1; }
+  .pbm .action-card .action-body { font-size: 13px; line-height: 1.35; }
+  .pbm .action-card .action-go { flex: none; margin: 0; font-size: 0; }
+  .pbm .action-card .action-go svg { width: 22px; height: 22px; }
+  .pbm .home-more { grid-template-columns: minmax(0, 1fr); }
+  /* Journey card: starters on top, text under them (the sprites are too wide to sit beside the title) */
+  .pbm .action-card.jn-home-card { flex-direction: column; align-items: stretch; gap: 6px; }
+  .pbm .jn-home-card .jn-home-mascots { justify-content: center; margin: 0; }
+  .pbm .jn-home-card .action-go { position: absolute; right: 16px; bottom: 16px; }
+  .pbm .jn-home-card .action-text { padding-right: 30px; }
+
+  /* Quick Battle: slim sticky summary — chips in one scrollable row, Fight! full width under it */
+  .pbm .action-bar.qb-bar { padding: 8px; gap: 8px; }
+  .pbm .qb-bar .qb-summary { display: flex; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  .pbm .qb-bar .qb-summary::-webkit-scrollbar { display: none; }
+  .pbm .qb-bar .qb-sum { flex: none; max-width: 70vw; padding: 3px 8px; }
+  .pbm .qb-sum-key { font-size: 10px; }
+  .pbm .qb-sum-val { font-size: 13px; }
+  .pbm .qb-bar .qb-fight { flex: 1 1 100%; margin-left: 0; }
+  .pbm .qb-bar .qb-fight .btn { width: 100%; min-height: 48px; }
+  .pbm .qb-bar .qb-fight-hint { display: none; }
+
+  /* Online: the three counters on one line */
+  .pbm .on-stats { flex-wrap: nowrap; gap: 6px; }
+  .pbm .on-stat { flex: 1 1 0; min-width: 0; justify-content: center; padding: 6px 8px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Rankings: name gets its own line; tags wrap under it instead of squeezing it to "A…" */
+  .pbm .rk-name-line { flex-wrap: wrap; row-gap: 3px; }
+  .pbm .rk-name-line > strong { flex: 1 1 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pbm .rk-row .rk-lineup { overflow: hidden; }
+  .pbm .view-ranks .tb-toolbar { gap: 6px; }
+  .pbm .view-ranks .tb-toolbar .seg { flex: 1 1 100%; }
+  .pbm .view-ranks .tb-toolbar .seg .seg-btn { flex: 1 1 0; }
+
+  /* Profile stat tiles: keep long labels on one line */
+  .pbm .rk-stat .label, .pbm .rk-stats .label { font-size: 10px; white-space: nowrap; }
+}
+
+/* Gen tags sit on cream cards: darker text so they're readable */
+.pbm .rk-row .rk-gen-old, .pbm .rk-feed .rk-gen-old { color: #6b4e00; background: rgba(255, 203, 5, 0.35); border-color: rgba(160, 120, 0, 0.5); }
+.pbm .rk-row .rk-gen-new, .pbm .rk-feed .rk-gen-new { color: #4a1f8a; background: rgba(176, 108, 255, 0.22); border-color: rgba(110, 60, 190, 0.45); }
+
+/* Settings: the Ko-fi pill never wraps into a circle */
+.pbm .creator-link.is-kofi { white-space: nowrap; border-radius: 999px; padding-inline: 14px; }
+
+/* Very narrow phones (≤400px): keep logo, profile, Gen toggle and settings on one row */
+@media (max-width: 400px) {
+  .pbm-nav-inner { column-gap: 6px; }
+  .nav-brand .logo-mark { width: 40px; height: 40px; }
+  .pf-chip .lv-badge, .pf-chip .pf-chip-text { display: none; }
+  .era-toggle-btn { padding: 0 9px; font-size: 13px; }
+  .nav-gear { width: 38px; height: 38px; }
+  .nav-tab { padding: 0 3px; font-size: 13px; letter-spacing: 0; }
+}

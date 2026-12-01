@@ -1,0 +1,364 @@
+/* Progression: Trainer Level badge + XP bar, ranked tier badges, level-up banner. Era tokens for chrome; tier icons
+   carry their own fixed colours so a tier reads the same on both sides of the site. */
+
+/* ── level badge ── */
+.lv-badge {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  flex: none;
+  min-width: 34px;
+  padding: 2px 7px 1px;
+  border-radius: 6px;
+  background: var(--era-grad);
+  color: var(--on-gold);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+.lv-badge small {
+  font-size: 0.68em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.lv-badge.lv-sm {
+  min-width: 28px;
+  padding: 1px 5px 0;
+  border-radius: 5px;
+  font-size: 12px;
+}
+/* square corners on the Gen 1–4 side; the number stays in the UI face (the pixel font's 2 reads like an 8) */
+:root[data-era="old"] .lv-badge {
+  border-radius: 3px;
+}
+
+/* ── XP bar ── */
+.lv-bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.lv-bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--era-grad);
+  transition: width 600ms var(--ease);
+}
+:root[data-era="old"] .lv-bar {
+  border-radius: 0;
+}
+
+/* ── level card (profile sheet + profile page) ── */
+.lv-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+.lv-card > .lv-badge {
+  min-width: 48px;
+  padding: 6px 8px 4px;
+  font-size: 22px;
+}
+.lv-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.lv-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lv-card-head strong {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+.lv-card .lv-bar {
+  height: 8px;
+}
+
+/* ── tier badge ── */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 2px 9px 2px 3px;
+  border: 1px solid var(--tier-edge, var(--border-2));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tier-c, #888) 16%, transparent);
+  /* tinted towards the page text colour so the label stays readable on light (Gen 1–4) and dark (Gen 5–9) panels */
+  color: color-mix(in srgb, var(--tier-c, var(--text)) 35%, var(--text));
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tier-badge .tier-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+.tier-badge.is-compact {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.tier-badge.is-compact .tier-icon {
+  width: 24px;
+  height: 24px;
+}
+.tier-rating {
+  padding-left: 6px;
+  border-left: 1px solid var(--border-2);
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 12px;
+}
+.tier-bronze {
+  --tier-c: #c07a45;
+  --tier-edge: #8a5129;
+}
+.tier-silver {
+  --tier-c: #c9d1dc;
+  --tier-edge: #7d8899;
+}
+.tier-gold {
+  --tier-c: #f2c94c;
+  --tier-edge: #a3741a;
+}
+.tier-platinum {
+  --tier-c: #8fe3d6;
+  --tier-edge: #2f8f84;
+}
+.tier-diamond {
+  --tier-c: #7cb8ff;
+  --tier-edge: #2c5fb8;
+}
+.tier-master {
+  --tier-c: #b57cff;
+  --tier-edge: #6b2fb3;
+}
+.tier-placement {
+  --tier-c: transparent;
+  --tier-edge: var(--border-2);
+  border-style: dashed;
+}
+.tier-placement .tier-icon {
+  color: var(--muted);
+}
+
+/* ── level-up banner ── */
+.lv-up {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 10px 18px 10px 12px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  /* header palette: dark on both sides of the site, so the light text always reads */
+  background: linear-gradient(var(--era-header), var(--era-header)), var(--era-bg);
+  color: var(--era-page-text);
+  box-shadow: var(--shadow), 0 0 28px var(--gold-glow);
+  transform: translateY(-140%);
+  opacity: 0;
+  transition: transform 420ms var(--ease), opacity 300ms;
+  pointer-events: none;
+}
+.lv-up.in {
+  transform: translateY(0);
+  opacity: 1;
+}
+.lv-up > .lv-badge {
+  position: relative;
+  min-width: 52px;
+  padding: 7px 9px 5px;
+  font-size: 24px;
+}
+.lv-up-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.lv-up-text strong {
+  color: var(--gold);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+.lv-up-text span {
+  color: var(--era-page-text);
+  font-size: 14px;
+  opacity: 0.85;
+}
+.lv-up-burst {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg, var(--gold-glow) 0deg 8deg, transparent 8deg 24deg);
+  opacity: 0.35;
+  animation: lv-spin 6s linear infinite;
+}
+@keyframes lv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-up {
+    transition: opacity 200ms;
+  }
+  .lv-up-burst {
+    animation: none;
+  }
+}
+
+/* ── profile chip: level + bar ── */
+.pf-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.pf-chip-text .lv-bar {
+  width: 64px;
+  height: 4px;
+}
+.pf-chip .lv-badge {
+  margin-left: 2px;
+}
+@media (max-width: 480px) {
+  .pf-chip-text {
+    display: none;
+  }
+  .pf-chip .lv-badge {
+    margin-left: 0;
+  }
+}
+
+/* ── online: seats, browser, results ── */
+.on-seat-rank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.on-host-cell .tier-badge.is-compact .tier-icon {
+  width: 20px;
+  height: 20px;
+}
+.on-result-prog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.on-xp {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 20%, transparent);
+  color: var(--green);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 14px;
+}
+.on-tier-change {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+.on-tier-change.is-up,
+.on-tier-change.is-placed {
+  color: var(--hl);
+}
+.on-tier-change.is-down {
+  color: var(--red);
+}
+.on-tier-change.is-placing {
+  color: var(--muted);
+}
+
+/* ── ranks: board + profile page ── */
+.rk-name-line .lv-badge {
+  margin-left: 2px;
+}
+.rk-sub .tier-badge {
+  font-size: 12px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.rk-sub .tier-badge .tier-icon {
+  width: 16px;
+  height: 16px;
+}
+.rk-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+.rk-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rk-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.18);
+}
+.rk-tier .label {
+  font-size: 11px;
+}
+.rk-tier-wl {
+  color: var(--muted);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .rk-tiers {
+    justify-content: center;
+  }
+}
